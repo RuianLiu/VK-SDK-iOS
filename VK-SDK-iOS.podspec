@@ -6,7 +6,7 @@ Pod::Spec.new do |s|
   s.homepage     = "https://github.com/RuianLiu/VK-SDK-iOS"
   s.license      = { :type => "MIT", :file => "LICENSE" }
   s.author       = { "RuianLiu" => "RuianLiu@github.com" }
-  s.source       = { :git => "git@github.com:RuianLiu/VK-SDK-iOS.git", :tag => "0.105.1" }
-  s.platform     = :ios, "11.4"
+  s.source       = { :git => "https://github.com/RuianLiu/VK-SDK-iOS.git", :tag => "0.105.1" }
+  s.platform     = :ios, "15.0"
   s.vendored_frameworks = "VKSDK.xcframework"
 end
