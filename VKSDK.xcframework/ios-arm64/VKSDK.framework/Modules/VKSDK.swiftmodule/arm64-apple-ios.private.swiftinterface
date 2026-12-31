@@ -1,0 +1,797 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.7 (swiftlang-5.7.0.127.4 clang-1400.0.29.50)
+// swift-module-flags: -target arm64-apple-ios11.4 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -Osize -module-name VKSDK
+// swift-module-flags-ignorable: -enable-bare-slash-regex
+import Foundation
+import Swift
+import SwiftUI
+import UIKit
+@_exported import VKSDK
+import _Concurrency
+import _StringProcessing
+@_inheritsConvenienceInitializers @objc final public class SAKStatsEventsSender : ObjectiveC.NSObject {
+  @objc public static func sendChangePasswordEventFromServicesMenu()
+  @objc public static func sendMinIosXcodeEvent()
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension VKSDK.VKID {
+  public struct AuthFlow {
+  }
+}
+extension VKSDK.VKID.AuthFlow {
+  public static func exchanging(tokenExchanger: VKSDK.VKID.TokenExchanger) -> VKSDK.VKID.AuthFlow
+  public static func externalCodeFlow() -> VKSDK.VKID.AuthFlow
+}
+@_inheritsConvenienceInitializers @objc final public class SAKStatsSessionEventsSender : ObjectiveC.NSObject {
+  @objc public static func sendStartSessionEvent(clientId: Swift.String)
+  @objc public static func sendCompleteSessionEvent(clientId: Swift.String)
+  @objc public static func sendDebugStats(with eventName: Swift.String, description: Swift.String?)
+  @objc override dynamic public init()
+  @objc deinit
+}
+public enum VKInitializationError : Swift.Error {
+  case mixinNotPresent(VKSDK._VKMixin.Type, requiredBy: VKSDK._VKMixin.Type? = nil)
+  case cyclicalDependency(VKSDK._VKMixin.Type)
+  case awakeningFailure(VKSDK._VKMixin.Type, reason: Swift.Error)
+  case invalidUse(VKSDK._VKMixin.Type, reason: Swift.String)
+  case duplicateConfiguration(VKSDK._VKConfiguration.Type)
+  case duplicateMixin(VKSDK._VKMixin.Type)
+  case overinitialization(VKSDK.VKProtocol)
+  case badConcurrency
+}
+extension VKSDK.VKInitializationError : Foundation.LocalizedError {
+  public var errorDescription: Swift.String? {
+    get
+  }
+  public var failureReason: Swift.String? {
+    get
+  }
+}
+extension VKSDK.VKInitializationError : Foundation.CustomNSError {
+  public static let errorDomain: Swift.String
+  public var errorCode: Swift.Int {
+    get
+  }
+  public var errorUserInfo: [Swift.String : Any] {
+    get
+  }
+}
+public struct System : VKSDK.VKConfiguration {
+  public struct Mixin : VKSDK._VKMixinEventHandling {
+    public static func `default`(for host: VKSDK.VKBootstrap) -> VKSDK.System.Mixin?
+    public func openURL(_ url: Foundation.URL, for host: VKSDK.VKProtocol) throws -> Swift.Bool
+  }
+  public init(appearance: VKSDK.System.AppearanceConfiguration = .default, network: VKSDK.System.NetworkConfiguration = .default, analytics: VKSDK.System.AnalyticsConfiguration? = nil, logConfig: VKSDK.System.LogConfiguration = .default)
+  public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.System.Mixin
+}
+extension VKSDK.System {
+  public struct NetworkConfiguration {
+    public static let `default`: VKSDK.System.NetworkConfiguration
+    public struct SSLPinningConfig {
+      public enum Pin {
+        case publicKeySHA256(Foundation.Data)
+      }
+      public struct PinningOptions : Swift.OptionSet {
+        public var rawValue: Swift.UInt32
+        public init(rawValue: Swift.UInt32)
+        public static let trust: VKSDK.System.NetworkConfiguration.SSLPinningConfig.PinningOptions
+        public static let enforce: VKSDK.System.NetworkConfiguration.SSLPinningConfig.PinningOptions
+        public static let includeSubdomains: VKSDK.System.NetworkConfiguration.SSLPinningConfig.PinningOptions
+        public typealias ArrayLiteralElement = VKSDK.System.NetworkConfiguration.SSLPinningConfig.PinningOptions
+        public typealias Element = VKSDK.System.NetworkConfiguration.SSLPinningConfig.PinningOptions
+        public typealias RawValue = Swift.UInt32
+      }
+      public struct DomainConfig {
+      }
+      public let domains: [Swift.String : VKSDK.System.NetworkConfiguration.SSLPinningConfig.DomainConfig]
+      public init(domains: [Swift.String : VKSDK.System.NetworkConfiguration.SSLPinningConfig.DomainConfig])
+    }
+    public init(hostname: Swift.String? = nil, sslPinningConfig: VKSDK.System.NetworkConfiguration.SSLPinningConfig? = nil)
+  }
+}
+extension VKSDK.System {
+  public struct AppearanceConfiguration {
+    public static let `default`: VKSDK.System.AppearanceConfiguration
+    public static let system: VKSDK.System.AppearanceConfiguration
+  }
+}
+extension VKSDK.System {
+  public struct AnalyticsConfiguration {
+    public struct NotifySDKConfiguration {
+      public let serviceName: Swift.String
+      public init(serviceName: Swift.String)
+    }
+  }
+}
+extension VKSDK.System {
+  public struct LogConfiguration {
+    public static let `default`: VKSDK.System.LogConfiguration
+    public init(enabled: Swift.Bool)
+  }
+}
+extension VKSDK.VKID {
+  public struct OneTapButton : VKSDK.UIViewElement {
+    public typealias Factory = VKSDK.VKID.Module
+    public struct Configuration : VKSDK.DefaultProviding {
+      public static let `default`: VKSDK.VKID.OneTapButton.Configuration
+      public struct CustomColors {
+      }
+      public init(height: CoreFoundation.CGFloat = 44, inset: CoreFoundation.CGFloat = 12, customColors: VKSDK.VKID.OneTapButton.Configuration.CustomColors? = nil)
+    }
+    public struct ControllerConfiguration {
+      public static func authController(_ controller: VKSDK.VKID.AuthController, presenter: VKSDK.UIKitPresenter) -> VKSDK.VKID.OneTapButton.ControllerConfiguration
+    }
+    public struct Mode {
+      public static let `default`: VKSDK.VKID.OneTapButton.Mode
+    }
+    public init(mode: VKSDK.VKID.OneTapButton.Mode = .default, appearance: VKSDK.VKID.OneTapButton.Appearance = .init(), controllerConfiguration: VKSDK.VKID.OneTapButton.ControllerConfiguration? = nil)
+    public func _uiView(with configuration: VKSDK.VKID.OneTapButton.Configuration, in factory: VKSDK.VKID.OneTapButton.Factory) throws -> UIKit.UIControl
+    public typealias UIViewConfiguration = VKSDK.VKID.OneTapButton.Configuration
+    public typealias UIViewType = UIKit.UIControl
+  }
+}
+extension VKSDK.VKID.OneTapButton {
+  public struct Appearance {
+    public init(color: VKSDK.VKID.OneTapButton.Appearance.Color = .blue, cornerRadius: VKSDK.VKID.OneTapButton.Appearance.CornerRadius = .default, logo: VKSDK.VKID.OneTapButton.Appearance.Logo = .init(), userImage: VKSDK.VKID.OneTapButton.Appearance.UserImage = .init(), title: VKSDK.VKID.OneTapButton.Appearance.Title = .init())
+  }
+}
+extension VKSDK.VKID.OneTapButton.Appearance {
+  public struct Color {
+    public static let white: VKSDK.VKID.OneTapButton.Appearance.Color
+    public static let blue: VKSDK.VKID.OneTapButton.Appearance.Color
+  }
+  public struct CornerRadius {
+    public static let `default`: VKSDK.VKID.OneTapButton.Appearance.CornerRadius
+    public static let disabled: VKSDK.VKID.OneTapButton.Appearance.CornerRadius
+    public static let halfHeight: VKSDK.VKID.OneTapButton.Appearance.CornerRadius
+    public static func custom(_ value: CoreFoundation.CGFloat) -> VKSDK.VKID.OneTapButton.Appearance.CornerRadius
+  }
+  public struct Logo {
+    public struct LogoAlignment {
+      public static let leftEdge: VKSDK.VKID.OneTapButton.Appearance.Logo.LogoAlignment
+      public static let nearText: VKSDK.VKID.OneTapButton.Appearance.Logo.LogoAlignment
+    }
+    public init(alignment: VKSDK.VKID.OneTapButton.Appearance.Logo.LogoAlignment = .leftEdge, sideSize: CoreFoundation.CGFloat = 22, inset: CoreFoundation.CGFloat = 11)
+  }
+  public struct UserImage {
+    public init(sideSize: CoreFoundation.CGFloat = 26, inset: CoreFoundation.CGFloat = 9)
+  }
+  public struct Title {
+    public init(font: UIKit.UIFont = _DefaultArguments.font(withSize: 17, weight: .medium), textCreator: VKSDK.VKID.OneTapButton.Appearance.Title.TextCreator? = nil)
+  }
+}
+extension VKSDK.VKID.OneTapButton.Appearance.Title {
+  public struct TextCreator {
+    public static func basic(_ basicState: @escaping (() -> Swift.String)) -> VKSDK.VKID.OneTapButton.Appearance.Title.TextCreator
+  }
+}
+extension VKSDK.VKID {
+  public struct Token : Swift.Codable, Swift.Hashable {
+    public let value: Swift.String
+    public init(_ value: Swift.String)
+    public func hash(into hasher: inout Swift.Hasher)
+    public static func == (a: VKSDK.VKID.Token, b: VKSDK.VKID.Token) -> Swift.Bool
+    public func encode(to encoder: Swift.Encoder) throws
+    public var hashValue: Swift.Int {
+      get
+    }
+    public init(from decoder: Swift.Decoder) throws
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class VKHostReachability : ObjectiveC.NSObject {
+  @objc final public var reachableHost: Swift.String? {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc final public func checkReachability()
+  @objc deinit
+}
+public protocol UIKitPresenting {
+  func present(_ controller: UIKit.UIViewController, animated: Swift.Bool, completion: (() -> Swift.Void)?)
+  func dismiss(_ controller: UIKit.UIViewController, animated: Swift.Bool, completion: (() -> Swift.Void)?)
+}
+public struct UIKitPresenter {
+}
+extension VKSDK.UIKitPresenter {
+  public static let newUIWindow: VKSDK.UIKitPresenter
+  public static func uiWindow(_ window: UIKit.UIWindow) -> VKSDK.UIKitPresenter
+  public static func uiViewController(_ viewController: UIKit.UIViewController) -> VKSDK.UIKitPresenter
+  public static func custom(_ presenting: VKSDK.UIKitPresenting) -> VKSDK.UIKitPresenter
+}
+@_inheritsConvenienceInitializers @objc final public class SAKKeychain : ObjectiveC.NSObject {
+  @discardableResult
+  @objc public static func save(string: Swift.String, forKey key: Swift.String) -> Darwin.OSStatus
+  @discardableResult
+  @objc public static func save(data: Foundation.Data, forKey key: Swift.String) -> Darwin.OSStatus
+  @discardableResult
+  @objc public static func delete(itemForKey key: Swift.String) -> Darwin.OSStatus
+  @objc public static func loadString(key: Swift.String) -> Swift.String?
+  @objc public static func loadData(key: Swift.String) -> Foundation.Data?
+  @objc override dynamic public init()
+  @objc deinit
+}
+public protocol DefaultProviding {
+  static var `default`: Self { get }
+}
+public struct App : VKSDK.VKConfiguration {
+  public struct Mixin : VKSDK.VKMixin {
+    public var mode: VKSDK.App.Mode {
+      get
+    }
+    public var credentials: VKSDK.App.Credentials {
+      get
+    }
+  }
+  public enum Mode {
+    case debug
+    case test
+    case release
+    public static func == (a: VKSDK.App.Mode, b: VKSDK.App.Mode) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public struct Credentials {
+    public let clientId: Swift.String
+    public let clientSecret: Swift.String
+    public let externalDeviceId: Swift.String?
+    public init(clientId: Swift.String, clientSecret: Swift.String)
+  }
+  public init(mode: VKSDK.App.Mode = .release, credentials: VKSDK.App.Credentials)
+  public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.App.Mixin
+}
+extension VKSDK.VKID {
+  public struct AuthController : VKSDK.UIViewControllerElement {
+    public typealias Factory = VKSDK.VKID.Module
+    public struct Configuration : VKSDK.DefaultProviding {
+      public static let `default`: VKSDK.VKID.AuthController.Configuration
+    }
+    public enum ErrorKind : Swift.Error {
+      case initializationFailed
+      public static func == (a: VKSDK.VKID.AuthController.ErrorKind, b: VKSDK.VKID.AuthController.ErrorKind) -> Swift.Bool
+      public func hash(into hasher: inout Swift.Hasher)
+      public var hashValue: Swift.Int {
+        get
+      }
+    }
+    public init(flow: VKSDK.VKID.AuthFlow, delegate: VKSDK.VKIDFlowDelegate)
+    public func _uiViewController(with configuration: VKSDK.VKID.AuthController.Configuration, in factory: VKSDK.VKID.AuthController.Factory) throws -> UIKit.UIViewController
+    public typealias UIViewControllerConfiguration = VKSDK.VKID.AuthController.Configuration
+    public typealias UIViewControllerType = UIKit.UIViewController
+  }
+}
+extension VKSDK.VKID {
+  public struct UserID : Swift.Codable, Swift.Hashable, Swift.CustomStringConvertible {
+    public var description: Swift.String {
+      get
+    }
+    public init(_ value: Swift.UInt64)
+    public init(_ value: Swift.Int)
+    public func hash(into hasher: inout Swift.Hasher)
+    public static func == (a: VKSDK.VKID.UserID, b: VKSDK.VKID.UserID) -> Swift.Bool
+    public func encode(to encoder: Swift.Encoder) throws
+    public var hashValue: Swift.Int {
+      get
+    }
+    public init(from decoder: Swift.Decoder) throws
+  }
+}
+@_inheritsConvenienceInitializers @objc(SAKDeviceIdProvider) final public class DeviceIdProvider : ObjectiveC.NSObject {
+  @objc public static let deviceId: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+public protocol VKProtocol : AnyObject {
+  #if compiler(>=5.3) && $EffectfulProp
+  subscript<T>(mixin: T.Type) -> T? where T : VKSDK.VKMixin { get throws }
+  #endif
+  @_spi(vkplugin) func send<E, T, R>(event: E, to mixinType: T.Type) throws -> R? where E : VKSDK.VKEvent, T : VKSDK.VKMixin
+  @_spi(vkplugin) func dispatch<E, R>(event: E) throws -> R? where E : VKSDK.VKEvent
+  @_spi(vkplugin) func broadcast<E, R>(event: E) throws -> [R] where E : VKSDK.VKEvent
+}
+extension VKSDK.VKProtocol {
+  #if compiler(>=5.3) && $EffectfulProp
+  public subscript<T>() -> T? where T : VKSDK.VKMixin {
+    get throws
+  }
+  #endif
+  @_spi(vkplugin) public func send<E, T, R>(event: E, to mixinType: T.Type) throws -> R? where E : VKSDK.VKEvent, T : VKSDK.VKMixin
+  @_spi(vkplugin) public func dispatch<E, R>(event: E) throws -> R? where E : VKSDK.VKEvent
+  @_spi(vkplugin) public func broadcast<E, R>(event: E) throws -> [R] where E : VKSDK.VKEvent
+  @_spi(vkplugin) @discardableResult
+  @_disfavoredOverload public func broadcast<E>(event: E) throws -> Swift.Bool where E : VKSDK.VKEvent
+  @_spi(vkplugin) @discardableResult
+  @_disfavoredOverload public func dispatch<E>(event: E) throws -> Swift.Bool where E : VKSDK.VKEvent
+  @_spi(vkplugin) @discardableResult
+  @_disfavoredOverload public func send<E, T>(event: E, to mixinType: T.Type) throws -> Swift.Bool where E : VKSDK.VKEvent, T : VKSDK.VKMixin
+}
+extension VKSDK.VKProtocol {
+  public func open(url: Foundation.URL) throws -> Swift.Bool
+}
+@_hasMissingDesignatedInitializers final public class VK<Configuration> : VKSDK.VKMixup<Configuration.Mixin> where Configuration : VKSDK.VKConfiguration {
+  public typealias Configuration = Configuration
+  public init(configuration: Configuration) throws
+  convenience public init(@VKSDK.VKDSL.ConfigurationBuilder _ block: () throws -> Configuration) throws
+  @objc deinit
+}
+extension VKSDK.VK {
+  public typealias Type0 = VKSDK.VKDSL.VKTypeHelper0
+  public typealias Type1 = VKSDK.VKDSL.VKTypeHelper1
+  public typealias Type2 = VKSDK.VKDSL.VKTypeHelper2
+  public typealias Type3 = VKSDK.VKDSL.VKTypeHelper3
+  public typealias Type4 = VKSDK.VKDSL.VKTypeHelper4
+  public typealias Type5 = VKSDK.VKDSL.VKTypeHelper5
+  public typealias Type6 = VKSDK.VKDSL.VKTypeHelper6
+  public typealias Type7 = VKSDK.VKDSL.VKTypeHelper7
+  public typealias Type8 = VKSDK.VKDSL.VKTypeHelper8
+}
+@_hasMissingDesignatedInitializers @dynamicMemberLookup public class VKMixup<Mixin> where Mixin : VKSDK.VKMixin {
+  public typealias Mixin = Mixin
+  @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.KeyPath<Mixin, R>) -> R {
+    get
+  }
+  @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.WritableKeyPath<Mixin, R>) -> R {
+    get
+  }
+  @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.ReferenceWritableKeyPath<Mixin, R>) -> R {
+    get
+  }
+  @objc deinit
+}
+extension VKSDK.VKMixup : VKSDK.VKProtocol {
+  #if compiler(>=5.3) && $EffectfulProp
+  public subscript<T>(mixinType: T.Type = T.self) -> T? where T : VKSDK.VKMixin {
+    get throws
+  }
+  #endif
+  public func send<E, T, R>(event: E, to mixinType: T.Type) throws -> R? where E : VKSDK.VKEvent, T : VKSDK.VKMixin
+  @discardableResult
+  public func broadcast<E, R>(event: E) throws -> [R] where E : VKSDK.VKEvent
+  @discardableResult
+  public func dispatch<E, R>(event: E) throws -> R? where E : VKSDK.VKEvent
+}
+public protocol _VKMixin {
+}
+public protocol VKMixin : VKSDK._VKMixin {
+  var _paths: [Swift.PartialKeyPath<Self>] { get }
+  static func `default`(for host: VKSDK.VKBootstrap) -> Self?
+  mutating func handle<E>(event: E, in host: VKSDK.VKProtocol) throws -> Any? where E : VKSDK.VKEvent
+}
+extension VKSDK.VKMixin {
+  public var _paths: [Swift.PartialKeyPath<Self>] {
+    get
+  }
+  public static func `default`(for host: VKSDK.VKBootstrap) -> Self?
+  public mutating func handle<E>(event: E, in host: VKSDK.VKProtocol) throws -> Any? where E : VKSDK.VKEvent
+}
+public protocol _VKConfiguration {
+  static var _mixinType: VKSDK._VKMixin.Type { get }
+  static var _components: [VKSDK._VKConfiguration.Type] { get }
+}
+public protocol VKConfiguration : VKSDK.VKConfigurationLike, VKSDK._VKConfiguration {
+  associatedtype Mixin : VKSDK.VKMixin = VKSDK.VKDSL.EmptyMixin
+  func mixin(for host: VKSDK.VKBootstrap) throws -> Self.Mixin
+  func _mixin<M>(of type: M.Type, for host: VKSDK.VKBootstrap) throws -> M? where M : VKSDK.VKMixin
+}
+extension VKSDK.VKConfiguration where Self.Mixin == VKSDK.VKDSL.NONE.Mixin {
+  public func mixin(for host: VKSDK.VKBootstrap) throws -> Self.Mixin
+}
+extension VKSDK.VKConfiguration {
+  public static var _mixinType: VKSDK._VKMixin.Type {
+    get
+  }
+  public static var _components: [VKSDK._VKConfiguration.Type] {
+    get
+  }
+  public func _mixin<M>(of type: M.Type, for host: VKSDK.VKBootstrap) throws -> M? where M : VKSDK.VKMixin
+}
+public protocol VKConfigurationLike {
+  associatedtype CCT : VKSDK.VKConfiguration
+}
+extension VKSDK.VKConfigurationLike where Self : VKSDK.VKConfiguration {
+  public typealias CCT = Self
+}
+extension Swift.Optional : VKSDK.VKConfigurationLike where Wrapped : VKSDK.VKConfigurationLike {
+  public typealias CCT = VKSDK.VKDSL.MAYBE<Wrapped.CCT>
+}
+public protocol VKEvent {
+  associatedtype ID : Swift.Hashable
+  var id: Self.ID { get }
+}
+extension VKSDK.VKEvent where Self : AnyObject, Self.ID == Swift.ObjectIdentifier {
+  public var id: Swift.ObjectIdentifier {
+    get
+  }
+}
+public protocol VKBootstrap {
+  #if compiler(>=5.3) && $EffectfulProp
+  subscript<Mixin>(type: Mixin.Type) -> Mixin? where Mixin : VKSDK.VKMixin { get throws }
+  #endif
+}
+extension VKSDK.VKBootstrap {
+  #if compiler(>=5.3) && $EffectfulProp
+  public subscript<Mixin>() -> Mixin? where Mixin : VKSDK.VKMixin {
+    get throws
+  }
+  #endif
+  #if compiler(>=5.3) && $EffectfulProp
+  public subscript<Mixin>(type: Mixin.Type = Mixin.self, requiredBy requiringType: VKSDK._VKMixin.Type) -> Mixin where Mixin : VKSDK.VKMixin {
+    get throws
+  }
+  #endif
+}
+public enum _DefaultArguments {
+  public static func font(withSize size: CoreFoundation.CGFloat, weight: UIKit.UIFont.Weight) -> UIKit.UIFont
+}
+extension VKSDK.VKID {
+  public struct SilentToken : Swift.Hashable {
+    public let token: VKSDK.VKID.Token
+    public let uuid: Swift.String
+    public init(_ token: VKSDK.VKID.Token, uuid: Swift.String)
+    public static func == (lhs: VKSDK.VKID.SilentToken, rhs: VKSDK.VKID.SilentToken) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public struct AccessToken : Swift.Hashable {
+    public let token: VKSDK.VKID.Token
+    public let userID: VKSDK.VKID.UserID
+    public init(_ token: VKSDK.VKID.Token, userID: VKSDK.VKID.UserID)
+    public static func == (lhs: VKSDK.VKID.AccessToken, rhs: VKSDK.VKID.AccessToken) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public struct PersonalData : Swift.Hashable {
+    public let phone: Swift.String?
+    public let email: Swift.String?
+    public func hash(into hasher: inout Swift.Hasher)
+    public static func == (a: VKSDK.VKID.PersonalData, b: VKSDK.VKID.PersonalData) -> Swift.Bool
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+public protocol TokenExchanging {
+  func exchange(silentToken: VKSDK.VKID.SilentToken, completion: @escaping (Swift.Result<VKSDK.VKID.AccessToken, Swift.Error>) -> Swift.Void)
+}
+extension VKSDK.VKID {
+  public struct TokenExchanger {
+  }
+}
+extension VKSDK.VKID.TokenExchanger {
+  public static func custom(strong value: VKSDK.TokenExchanging) -> VKSDK.VKID.TokenExchanger
+  public static func custom(weak value: VKSDK.TokenExchanging & Swift.AnyObject) -> VKSDK.VKID.TokenExchanger
+  public static func custom(unowned value: VKSDK.TokenExchanging & Swift.AnyObject) -> VKSDK.VKID.TokenExchanger
+}
+extension VKSDK.VKID {
+  public struct Profile : Swift.Equatable {
+    public struct Gender : Swift.Hashable, Swift.CustomStringConvertible {
+      public static let male: VKSDK.VKID.Profile.Gender
+      public static let female: VKSDK.VKID.Profile.Gender
+      public var description: Swift.String {
+        get
+      }
+      public func hash(into hasher: inout Swift.Hasher)
+      public static func == (a: VKSDK.VKID.Profile.Gender, b: VKSDK.VKID.Profile.Gender) -> Swift.Bool
+      public var hashValue: Swift.Int {
+        get
+      }
+    }
+    public struct Name : Swift.Hashable, Swift.CustomStringConvertible {
+      public let firstName: Swift.String
+      public let lastName: Swift.String
+      public var fullName: Swift.String {
+        get
+      }
+      public var description: Swift.String {
+        get
+      }
+      public func hash(into hasher: inout Swift.Hasher)
+      public static func == (a: VKSDK.VKID.Profile.Name, b: VKSDK.VKID.Profile.Name) -> Swift.Bool
+      public var hashValue: Swift.Int {
+        get
+      }
+    }
+    public struct PhoneNumber : Swift.Hashable, Swift.CustomStringConvertible {
+      public let mask: Swift.String?
+      public var description: Swift.String {
+        get
+      }
+      public func hash(into hasher: inout Swift.Hasher)
+      public static func == (a: VKSDK.VKID.Profile.PhoneNumber, b: VKSDK.VKID.Profile.PhoneNumber) -> Swift.Bool
+      public var hashValue: Swift.Int {
+        get
+      }
+    }
+    public struct Image {
+      public let url: Foundation.URL?
+    }
+    public let id: VKSDK.VKID.UserID
+    public let gender: VKSDK.VKID.Profile.Gender
+    public let name: VKSDK.VKID.Profile.Name?
+    public let phoneMask: VKSDK.VKID.Profile.PhoneNumber?
+    public let image: VKSDK.VKID.Profile.Image?
+    public static func == (lhs: VKSDK.VKID.Profile, rhs: VKSDK.VKID.Profile) -> Swift.Bool
+  }
+}
+@available(iOS 13.0, *)
+extension VKSDK.VKID.Profile : Swift.Identifiable {
+  public typealias ID = VKSDK.VKID.UserID
+}
+public enum VKDSL {
+  public typealias VKTypeHelper0 = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD0, VKSDK.VKDSL.DEFAULT>>
+  public typealias VKTypeHelper1<T0> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD1<T0.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper2<T0, T1> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD2<T0.CCT, T1.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper3<T0, T1, T2> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD3<T0.CCT, T1.CCT, T2.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike, T2 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper4<T0, T1, T2, T3> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD4<T0.CCT, T1.CCT, T2.CCT, T3.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike, T2 : VKSDK.VKConfigurationLike, T3 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper5<T0, T1, T2, T3, T4> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD5<T0.CCT, T1.CCT, T2.CCT, T3.CCT, T4.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike, T2 : VKSDK.VKConfigurationLike, T3 : VKSDK.VKConfigurationLike, T4 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper6<T0, T1, T2, T3, T4, T5> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD6<T0.CCT, T1.CCT, T2.CCT, T3.CCT, T4.CCT, T5.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike, T2 : VKSDK.VKConfigurationLike, T3 : VKSDK.VKConfigurationLike, T4 : VKSDK.VKConfigurationLike, T5 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper7<T0, T1, T2, T3, T4, T5, T6> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD7<T0.CCT, T1.CCT, T2.CCT, T3.CCT, T4.CCT, T5.CCT, T6.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike, T2 : VKSDK.VKConfigurationLike, T3 : VKSDK.VKConfigurationLike, T4 : VKSDK.VKConfigurationLike, T5 : VKSDK.VKConfigurationLike, T6 : VKSDK.VKConfigurationLike
+  public typealias VKTypeHelper8<T0, T1, T2, T3, T4, T5, T6, T7> = VKSDK.VK<VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD8<T0.CCT, T1.CCT, T2.CCT, T3.CCT, T4.CCT, T5.CCT, T6.CCT, T7.CCT>, VKSDK.VKDSL.DEFAULT>> where T0 : VKSDK.VKConfigurationLike, T1 : VKSDK.VKConfigurationLike, T2 : VKSDK.VKConfigurationLike, T3 : VKSDK.VKConfigurationLike, T4 : VKSDK.VKConfigurationLike, T5 : VKSDK.VKConfigurationLike, T6 : VKSDK.VKConfigurationLike, T7 : VKSDK.VKConfigurationLike
+  @_functionBuilder public struct ConfigurationBuilder {
+    public static func buildFinalResult<T0>(_ _0: T0) -> VKSDK.VKDSL.AND<T0, VKSDK.VKDSL.DEFAULT> where T0 : VKSDK.VKConfiguration
+    public static func buildBlock() -> VKSDK.VKDSL.NONE
+    public static func buildBlock<T0>(_ _0: T0) -> VKSDK.VKDSL.ADD1<T0> where T0 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1>(_ _0: T0, _ _1: T1) -> VKSDK.VKDSL.ADD2<T0, T1> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1, T2>(_ _0: T0, _ _1: T1, _ _2: T2) -> VKSDK.VKDSL.ADD3<T0, T1, T2> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1, T2, T3>(_ _0: T0, _ _1: T1, _ _2: T2, _ _3: T3) -> VKSDK.VKDSL.ADD4<T0, T1, T2, T3> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1, T2, T3, T4>(_ _0: T0, _ _1: T1, _ _2: T2, _ _3: T3, _ _4: T4) -> VKSDK.VKDSL.ADD5<T0, T1, T2, T3, T4> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1, T2, T3, T4, T5>(_ _0: T0, _ _1: T1, _ _2: T2, _ _3: T3, _ _4: T4, _ _5: T5) -> VKSDK.VKDSL.ADD6<T0, T1, T2, T3, T4, T5> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration, T5 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1, T2, T3, T4, T5, T6>(_ _0: T0, _ _1: T1, _ _2: T2, _ _3: T3, _ _4: T4, _ _5: T5, _ _6: T6) -> VKSDK.VKDSL.ADD7<T0, T1, T2, T3, T4, T5, T6> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration, T5 : VKSDK.VKConfiguration, T6 : VKSDK.VKConfiguration
+    public static func buildBlock<T0, T1, T2, T3, T4, T5, T6, T7>(_ _0: T0, _ _1: T1, _ _2: T2, _ _3: T3, _ _4: T4, _ _5: T5, _ _6: T6, _ _7: T7) -> VKSDK.VKDSL.ADD8<T0, T1, T2, T3, T4, T5, T6, T7> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration, T5 : VKSDK.VKConfiguration, T6 : VKSDK.VKConfiguration, T7 : VKSDK.VKConfiguration
+    public static func buildOptional<T>(_ wrapped: T?) -> VKSDK.VKDSL.MAYBE<T> where T : VKSDK.VKConfiguration
+    public static func buildEither<True, False>(first component: True) -> VKSDK.VKDSL.OR<True, False> where True : VKSDK.VKConfiguration, False : VKSDK.VKConfiguration
+    public static func buildEither<True, False>(second component: False) -> VKSDK.VKDSL.OR<True, False> where True : VKSDK.VKConfiguration, False : VKSDK.VKConfiguration
+  }
+  public typealias ADD0 = VKSDK.VKDSL.NONE
+  public typealias ADD1<T0> = T0 where T0 : VKSDK.VKConfiguration
+  public typealias ADD2<T0, T1> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD1<T0>, VKSDK.VKDSL.ADD1<T1>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration
+  public typealias ADD3<T0, T1, T2> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD2<T0, T1>, VKSDK.VKDSL.ADD1<T2>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration
+  public typealias ADD4<T0, T1, T2, T3> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD2<T0, T1>, VKSDK.VKDSL.ADD2<T2, T3>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration
+  public typealias ADD5<T0, T1, T2, T3, T4> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD3<T0, T1, T2>, VKSDK.VKDSL.ADD2<T3, T4>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration
+  public typealias ADD6<T0, T1, T2, T3, T4, T5> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD3<T0, T1, T2>, VKSDK.VKDSL.ADD3<T3, T4, T5>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration, T5 : VKSDK.VKConfiguration
+  public typealias ADD7<T0, T1, T2, T3, T4, T5, T6> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD4<T0, T1, T2, T3>, VKSDK.VKDSL.ADD3<T4, T5, T6>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration, T5 : VKSDK.VKConfiguration, T6 : VKSDK.VKConfiguration
+  public typealias ADD8<T0, T1, T2, T3, T4, T5, T6, T7> = VKSDK.VKDSL.AND<VKSDK.VKDSL.ADD4<T0, T1, T2, T3>, VKSDK.VKDSL.ADD4<T4, T5, T6, T7>> where T0 : VKSDK.VKConfiguration, T1 : VKSDK.VKConfiguration, T2 : VKSDK.VKConfiguration, T3 : VKSDK.VKConfiguration, T4 : VKSDK.VKConfiguration, T5 : VKSDK.VKConfiguration, T6 : VKSDK.VKConfiguration, T7 : VKSDK.VKConfiguration
+  public struct MAYBE<Wrapped> : VKSDK.VKConfiguration where Wrapped : VKSDK.VKConfiguration {
+    @dynamicMemberLookup public struct Mixin : VKSDK.VKMixin {
+      public var _paths: [Swift.PartialKeyPath<VKSDK.VKDSL.MAYBE<Wrapped>.Mixin>] {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.KeyPath<Wrapped.Mixin, R>) -> R? {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.WritableKeyPath<Wrapped.Mixin, R>) -> R? {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.ReferenceWritableKeyPath<Wrapped.Mixin, R>) -> R? {
+        get
+      }
+    }
+    public static var _components: [VKSDK._VKConfiguration.Type] {
+      get
+    }
+    public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.VKDSL.MAYBE<Wrapped>.Mixin
+    public func _mixin<M>(of type: M.Type, for host: VKSDK.VKBootstrap) throws -> M? where M : VKSDK.VKMixin
+  }
+  public struct AND<This, That> : VKSDK.VKConfiguration where This : VKSDK.VKConfiguration, That : VKSDK.VKConfiguration {
+    public typealias This = This
+    public typealias That = That
+    @dynamicMemberLookup public struct Mixin : VKSDK.VKMixin {
+      public var _paths: [Swift.PartialKeyPath<VKSDK.VKDSL.AND<This, That>.Mixin>] {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.KeyPath<This.Mixin, R>) -> R {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.WritableKeyPath<This.Mixin, R>) -> R {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.ReferenceWritableKeyPath<This.Mixin, R>) -> R {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.KeyPath<That.Mixin, R>) -> R {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.WritableKeyPath<That.Mixin, R>) -> R {
+        get
+      }
+      @inline(__always) public subscript<R>(dynamicMember keyPath: Swift.ReferenceWritableKeyPath<That.Mixin, R>) -> R {
+        get
+      }
+    }
+    public static var _components: [VKSDK._VKConfiguration.Type] {
+      get
+    }
+    public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.VKDSL.AND<This, That>.Mixin
+    public func _mixin<M>(of type: M.Type, for host: VKSDK.VKBootstrap) throws -> M? where M : VKSDK.VKMixin
+  }
+  public struct OR<True, False> : VKSDK.VKConfiguration where True : VKSDK.VKConfiguration, False : VKSDK.VKConfiguration {
+    public typealias Configuration = VKSDK.VKDSL.AND<VKSDK.VKDSL.MAYBE<True>, VKSDK.VKDSL.MAYBE<False>>
+    public typealias Mixin = VKSDK.VKDSL.OR<True, False>.Configuration.Mixin
+    public static var _components: [VKSDK._VKConfiguration.Type] {
+      get
+    }
+    public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.VKDSL.OR<True, False>.Mixin
+    public func _mixin<M>(of type: M.Type, for host: VKSDK.VKBootstrap) throws -> M? where M : VKSDK.VKMixin
+  }
+  public struct NONE : VKSDK.VKConfiguration {
+    public struct Mixin : VKSDK.VKMixin {
+      public init()
+    }
+    public init()
+    public func mixin(for host: VKSDK.VKBootstrap) -> VKSDK.VKDSL.NONE.Mixin
+  }
+  public typealias EmptyMixin = VKSDK.VKDSL.NONE.Mixin
+  @_hasMissingDesignatedInitializers final public class DEFAULT : VKSDK.VKConfiguration {
+    @_hasMissingDesignatedInitializers final public class Mixin : VKSDK.VKMixin {
+      final public var _paths: [Swift.PartialKeyPath<VKSDK.VKDSL.DEFAULT.Mixin>]
+      @objc deinit
+    }
+    final public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.VKDSL.DEFAULT.Mixin
+    final public func _mixin<M>(of type: M.Type, for host: VKSDK.VKBootstrap) throws -> M? where M : VKSDK.VKMixin
+    @objc deinit
+  }
+}
+public protocol UIElement {
+  associatedtype Factory : VKSDK.UIFactory
+}
+public protocol UIFactory {
+  func ui<Element>(for element: Element) -> VKSDK.UITrampoline<Element> where Self == Element.Factory, Element : VKSDK.UIElement
+}
+extension VKSDK.UIFactory {
+  public func ui<Element>(for element: Element) -> VKSDK.UITrampoline<Element> where Self == Element.Factory, Element : VKSDK.UIElement
+}
+@available(iOS 13.0, *)
+public protocol SwiftUIViewElement : VKSDK.UIElement {
+  associatedtype SwiftUIViewType : SwiftUI.View
+  associatedtype SwiftUIViewConfiguration = ()
+  func _view(with configuration: Self.SwiftUIViewConfiguration, in factory: Self.Factory) throws -> Self.SwiftUIViewType
+}
+public protocol UIViewElement : VKSDK.UIElement {
+  associatedtype UIViewType : UIKit.UIView
+  associatedtype UIViewConfiguration = ()
+  func _uiView(with configuration: Self.UIViewConfiguration, in factory: Self.Factory) throws -> Self.UIViewType
+}
+public protocol UIViewControllerElement : VKSDK.UIElement {
+  associatedtype UIViewControllerType : UIKit.UIViewController
+  associatedtype UIViewControllerConfiguration = ()
+  func _uiViewController(with configuration: Self.UIViewControllerConfiguration, in factory: Self.Factory) throws -> Self.UIViewControllerType
+}
+public struct UITrampoline<Element> where Element : VKSDK.UIElement {
+  @available(iOS 13.0, *)
+  public func view(configuration: Element.SwiftUIViewConfiguration) throws -> Element.SwiftUIViewType where Element : VKSDK.SwiftUIViewElement
+  @available(iOS 13.0, *)
+  public func view() throws -> Element.SwiftUIViewType where Element : VKSDK.SwiftUIViewElement, Element.SwiftUIViewConfiguration : VKSDK.DefaultProviding
+  public func uiView(configuration: Element.UIViewConfiguration) throws -> Element.UIViewType where Element : VKSDK.UIViewElement
+  public func uiView() throws -> Element.UIViewType where Element : VKSDK.UIViewElement, Element.UIViewConfiguration : VKSDK.DefaultProviding
+  public func uiViewController(configuration: Element.UIViewControllerConfiguration) throws -> Element.UIViewControllerType where Element : VKSDK.UIViewControllerElement
+  public func uiViewController() throws -> Element.UIViewControllerType where Element : VKSDK.UIViewControllerElement, Element.UIViewControllerConfiguration : VKSDK.DefaultProviding
+}
+@_inheritsConvenienceInitializers @objc final public class SAKStatsParametersConfigurator : ObjectiveC.NSObject {
+  @objc public static func setup(with additionalParamsBlock: @escaping () -> [Swift.String : Any])
+  @objc override dynamic public init()
+  @objc deinit
+}
+public protocol VKIDFlowDelegate : AnyObject {
+  func vkid(_ vkid: VKSDK.VKID.Module, didCompleteAuthWith result: Swift.Result<VKSDK.VKID.UserSession, Swift.Error>)
+}
+public struct VKID : VKSDK.VKConfiguration {
+  public struct Mixin : VKSDK._VKMixinEventHandling {
+    public let vkid: VKSDK.VKID.Module
+    public func openURL(_ url: Foundation.URL, for host: VKSDK.VKProtocol) throws -> Swift.Bool
+  }
+  public init()
+  public func mixin(for host: VKSDK.VKBootstrap) throws -> VKSDK.VKID.Mixin
+}
+extension VKSDK.VKID {
+  @_hasMissingDesignatedInitializers final public class Module : VKSDK.UIFactory {
+    final public var userSessions: [VKSDK.VKID.UserSession] {
+      get
+    }
+    @objc deinit
+  }
+}
+@_inheritsConvenienceInitializers @objc final public class SAKSessionManagerHelper : ObjectiveC.NSObject {
+  @objc public static func clearSessionManagerOnFirstLaunchIfNeeded(with clientID: Swift.String, clientSecret: Swift.String)
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension VKSDK.VKID {
+  @_hasMissingDesignatedInitializers final public class UserSession {
+    public enum State {
+      case authenticated(VKSDK.VKID.UserSession.State.Authenticated)
+      case authorized(VKSDK.VKID.UserSession.State.Authorized)
+    }
+    final public var state: VKSDK.VKID.UserSession.State {
+      get
+    }
+    final public var authorized: VKSDK.VKID.UserSession.State.Authorized? {
+      get
+    }
+    final public var authenticated: VKSDK.VKID.UserSession.State.Authenticated? {
+      get
+    }
+    public struct Identifier : Swift.Hashable {
+      public func hash(into hasher: inout Swift.Hasher)
+      public static func == (a: VKSDK.VKID.UserSession.Identifier, b: VKSDK.VKID.UserSession.Identifier) -> Swift.Bool
+      public var hashValue: Swift.Int {
+        get
+      }
+    }
+    final public var id: VKSDK.VKID.UserSession.Identifier {
+      get
+    }
+    public struct LogoutInfo {
+    }
+    @objc deinit
+  }
+}
+extension VKSDK.VKID.UserSession.State {
+  public struct Authenticated {
+  }
+  public struct Authorized {
+    public var accessToken: VKSDK.VKID.AccessToken? {
+      get
+    }
+    public var personalData: VKSDK.VKID.PersonalData? {
+      get
+    }
+    public func requestProfile(completion: @escaping (Swift.Result<VKSDK.VKID.Profile, Swift.Error>) -> Swift.Void)
+    public func logout(completion: @escaping (Swift.Result<VKSDK.VKID.UserSession.LogoutInfo, Swift.Error>) -> Swift.Void)
+  }
+}
+@available(iOS 13.0, *)
+extension VKSDK.VKID.UserSession : Swift.Identifiable {
+  public typealias ID = VKSDK.VKID.UserSession.Identifier
+}
+@available(iOS 13.0, *)
+extension VKSDK.VKID.UserSession.State.Authorized {
+  #if compiler(>=5.3) && $AsyncAwait
+  public func requestProfile() async throws -> VKSDK.VKID.Profile
+  #endif
+  #if compiler(>=5.3) && $AsyncAwait
+  @available(iOS 13.0, *)
+  public func logout() async throws -> VKSDK.VKID.UserSession.LogoutInfo
+  #endif
+}
+public protocol _VKMixinEventHandling : VKSDK.VKMixin {
+  mutating func handle<E>(userEvent: E, in host: VKSDK.VKProtocol) throws -> Any? where E : VKSDK.VKEvent
+  mutating func didCreate(in host: VKSDK.VKProtocol) throws
+  mutating func willDestroy(in host: VKSDK.VKProtocol) throws
+  mutating func willSuspend(in host: VKSDK.VKProtocol) throws
+  mutating func didResume(in host: VKSDK.VKProtocol) throws
+  mutating func openURL(_ url: Foundation.URL, for host: VKSDK.VKProtocol) throws -> Swift.Bool
+}
+extension VKSDK._VKMixinEventHandling {
+  public mutating func handle<E>(userEvent: E, in host: VKSDK.VKProtocol) throws -> Any? where E : VKSDK.VKEvent
+  public mutating func didCreate(in host: VKSDK.VKProtocol) throws
+  public mutating func willDestroy(in host: VKSDK.VKProtocol) throws
+  public mutating func willSuspend(in host: VKSDK.VKProtocol) throws
+  public mutating func didResume(in host: VKSDK.VKProtocol) throws
+  public mutating func openURL(_ url: Foundation.URL, for host: VKSDK.VKProtocol) throws -> Swift.Bool
+}
+extension VKSDK.VKMixin where Self : VKSDK._VKMixinEventHandling {
+  public mutating func handle<E>(event: E, in host: VKSDK.VKProtocol) throws -> Any? where E : VKSDK.VKEvent
+}
+@_functionBuilder public struct ArrayBuilder<Element> {
+  public typealias Expression = Element
+  public typealias Component = [Element]
+  public static func buildExpression(_ expression: VKSDK.ArrayBuilder<Element>.Expression) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildExpression(_ expression: VKSDK.ArrayBuilder<Element>.Expression?) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildArray(_ components: [Element]) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildBlock() -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildBlock(_ children: VKSDK.ArrayBuilder<Element>.Component...) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildOptional(_ children: VKSDK.ArrayBuilder<Element>.Component?) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildBlock(_ component: VKSDK.ArrayBuilder<Element>.Component) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildEither(first child: VKSDK.ArrayBuilder<Element>.Component) -> VKSDK.ArrayBuilder<Element>.Component
+  public static func buildEither(second child: VKSDK.ArrayBuilder<Element>.Component) -> VKSDK.ArrayBuilder<Element>.Component
+}
+extension VKSDK.App.Mode : Swift.Equatable {}
+extension VKSDK.App.Mode : Swift.Hashable {}
+extension VKSDK.VKID.AuthController.ErrorKind : Swift.Equatable {}
+extension VKSDK.VKID.AuthController.ErrorKind : Swift.Hashable {}

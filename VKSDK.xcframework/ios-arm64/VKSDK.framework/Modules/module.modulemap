@@ -1,0 +1,11 @@
+framework module VKSDK {
+  umbrella header "VKSDK.h"
+
+  export *
+  module * { export * }
+}
+
+module VKSDK.Swift {
+  header "VKSDK-Swift.h"
+  requires objc
+}
